@@ -1,0 +1,80 @@
+﻿슈퍼히어로작전 다이달의 야망
+PlayStation 일본판  |  비공식 한글패치 1.0  |  2026년 12월 13일
+
+이 패치는 직접 준비한 일본판 원본에 적용합니다. 게임 디스크, BIOS,
+에뮬레이터는 들어 있지 않습니다. 이번 1.0 배포본은 ‘천사의 날갯짓’과
+‘천사의 인도’ 설명에서 전투불능 아이콘이 괄호 안에 표시되도록 수정했습니다.
+이전 한글판에서 갱신할 때도 일본판 원본에 새로 적용해 주세요.
+
+■ 준비물
+
+  Super Hero Sakusen - Diedal no Yabou (Japan)  /  SLPS-03020
+  Track 1.bin  663,931,968바이트  /  데이터
+  Track 2.bin   31,810,800바이트  /  오디오
+
+두 BIN은 같은 폴더에 두세요. 파일 이름은 달라도 됩니다.
+자동 적용 도구는 파일 크기와 SHA-256으로 원본을 찾습니다.
+한글판이나 다른 패치가 적용된 파일, CHD, 단일 BIN은 직접 사용할 수 없습니다.
+
+■ Windows 64비트에서 적용하기
+
+1. 쓰기 가능한 폴더에 ZIP 전체를 풀어 주세요. 여유 공간은 700MB 이상
+   확보하세요. 압축 프로그램 안에서 바로 실행하지 마세요.
+2. DiedalPatch.exe를 실행하고 일본판 BIN 두 개가 있는 폴더를 선택하세요.
+   원본 폴더를 DiedalPatch.exe로 끌어 놓아도 됩니다.
+3. 적용과 검증이 끝나면 도구 옆에 ‘Diedal Korean v1.0’ 폴더가 생깁니다.
+   원본은 그대로 유지됩니다. 출력 폴더가 이미 있으면 작업이 중단됩니다.
+4. 새 폴더 안에서 다음 세 파일을 함께 보관하세요.
+   Diedal Korean (Track 1).bin
+   Diedal Korean (Track 2).bin
+   Diedal Korean.cue
+5. PS1 에뮬레이터에서 새 폴더 안의 Diedal Korean.cue를 여세요.
+
+자동 적용 도구는 Windows용 .NET Framework 4.x와 동봉된 xdelta3decode를
+사용합니다. 경로 문제로 실패하면 짧은 영문 경로에서 시도하거나 아래의
+수동 적용 방법을 사용하세요. 온라인 접속이나 관리자 권한은 필요 없습니다.
+
+■ 수동 적용하기
+
+1. xdelta3 호환 도구에서 일본판 Track 1을 원본으로, Diedal_Korean_v1.0.xdelta를
+   패치로 선택합니다. 결과는 새 폴더에 Diedal Korean (Track 1).bin으로 저장하세요.
+2. 원본 Track 2를 새 폴더에 복사하고 복사본을 Diedal Korean (Track 2).bin으로
+   이름을 바꿉니다. 오디오 트랙에는 패치를 적용하지 않습니다.
+3. 동봉한 Diedal Korean.cue를 같은 폴더로 복사하세요.
+4. 아래 검증값과 대조한 후 새 폴더의 CUE를 실행하세요.
+
+명령행 예시 (실제 원본 파일명과 경로에 맞춰 바꿔 주세요)
+xdelta3 -d -s "일본판 (Track 1).bin" "Diedal_Korean_v1.0.xdelta" "Diedal Korean (Track 1).bin"
+
+■ 게임 및 저장 안내
+
+• 스토리 대사, 선택지, 메뉴, 아이템, 기술명과 주요 그래픽을 한글화했습니다.
+  타이틀 화면의 PRESS START는 원래 표기를 유지했습니다.
+• 인물 동작, 구호, 자동 전환, 작전명 발표에 맞춘 일부 짧은 창은 의도한 연출입니다.
+• 이전 한글판에서 이어 할 때는 게임 안에서 저장한 메모리 카드를 연결하고
+  불러오세요. 다른 패치 버전에서 만든 즉시 저장 파일은 호환을 보장하지 않습니다.
+• 대사 표시와 분기 구조를 검사하고 주요 장면을 실행해 확인했습니다.
+  선택 가능한 모든 경로를 이 버전으로 끝까지 재생하지는 않았습니다.
+• 문제를 제보할 때는 패치 버전, 에뮬레이터, 장면, 직전 행동과 대사 화면을
+  함께 알려 주세요. 원본 게임 파일을 첨부할 필요는 없습니다.
+
+■ SHA-256 검증값
+
+일본판 Track 1
+fe53e8a3e8234d9c19de76a1bf3384933eaf86456572a4515d30033e5438eca6
+
+한글판 1.0 Track 1
+1c2c6211d64ed1f3f3cf3e6f83af1064d0a654be777b0f9fb5544cdc1cfb52f7
+
+일본판과 한글판 공통 Track 2
+121abb5a580048890f0bc3baa3748f0f14f0ab74a492cdf766a7a7b106a1bd9e
+
+■ 포함된 도구와 글꼴
+
+한글 글꼴은 Lee Minseo (quiple)의 Galmuri11입니다.
+글꼴 라이선스는 licenses/Galmuri-OFL.txt에 있습니다.
+xdelta3decode 3.2.0은 Joshua MacDonald의 Xdelta 공식 배포 파일입니다.
+수정 없이 동봉했습니다. Apache License 2.0은 licenses/Xdelta-LICENSE.txt에 있습니다.
+https://github.com/jmacd/xdelta/releases/tag/v3.2.0
+
+이 패치는 팬 제작물입니다. 원작 및 게임의 권리는 각 권리자에게 있습니다.
